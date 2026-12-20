@@ -1,142 +1,98 @@
-# 🤖 DIO Agent
+# DIO Agent — Mentor de Cibersegurança
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+Especialização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) para análise de vulnerabilidades, avaliação de riscos e orientação defensiva. Projeto educacional desenvolvido para o desafio da DIO, sem treinamento de modelos: a especialização é definida por arquivos Markdown.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+## Objetivo
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+Orientar análises de segurança com base no contexto, na autorização e nas evidências, priorizando a mitigação de vulnerabilidades e a validação das correções.
 
----
+## Ambiente utilizado
 
-## ✨ Três palavras para começar
+- Windows com WSL (Ubuntu)
+- Visual Studio Code
+- Hermes Agent
+- Python e SQLite (exemplo de código)
+- Git e GitHub
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+## Arquivos criados ou modificados
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+| Arquivo | Finalidade |
+|---|---|
+| `skills/vulnerability-analysis/SKILL.md` | Roteiro de análise defensiva e formato padronizado |
+| `skills/vulnerability-analysis/README.md` | Documentação da skill |
+| `agent/knowledge/security-basics.md` | Fundamentos de segurança, riscos e tríade CIA |
+| `agent/persona.md` | Especialização da persona em cibersegurança |
+| `AGENTS.md` | Registro da nova skill |
+| `app.py` | Exemplo didático de login com consulta parametrizada |
+| `evidencias/` | Capturas das etapas realizadas |
 
----
+## Como executar o agente
 
-## 🚀 Comece em 3 passos
+Instale o Hermes seguindo a [documentação oficial](https://hermes-agent.nousresearch.com/docs). No Ubuntu (inclusive via WSL), o instalador utilizado foi:
 
-### 1️⃣ Instale um harness
-
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
-
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
-
-### 2️⃣ Baixe o DIO Agent e abra no harness
-
-Baixe este repositório do jeito mais simples para você:
-
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
-
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
-
-### 3️⃣ Converse
-
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
-
----
-
-## 🧩 As skills do agente
-
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
-
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
-
----
-
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
+```bash
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+source ~/.bashrc
 ```
 
-**🔓 Destravar desafio**
+Configure o provedor de modelo conforme as opções disponíveis no instalador. Abra o terminal na raiz deste projeto e execute:
 
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
+```bash
+hermes
 ```
 
-**💡 Explicar conceito**
+Exemplo de solicitação: “Tenho um servidor Ubuntu de laboratório exposto à internet. Gostaria de avaliar sua segurança.”
 
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
+## Desenvolvimento e evidências
 
-**🧭 Caminho AI Builder**
+### 1. Código vulnerável
 
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
+O exemplo inicial concatenava entradas do usuário à consulta SQL, permitindo que dados fossem interpretados como parte do comando.
 
----
+![Código vulnerável](evidencias/01-codigo-vulneravel.png)
 
-## 🔄 Mantenha o DIO Agent atualizado
+### 2. Análise pelo Hermes
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
+O agente explicou o risco de contorno da autenticação e sugeriu consultas parametrizadas. A técnica MITRE ATT&CK T1190 foi citada como associação condicional para aplicações expostas publicamente, não como classificação confirmada do script local.
 
----
+![Análise](evidencias/02-analise-sql-injection.png)
 
-## 🗂️ Estrutura do repositório
+### 3. Correção
 
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
-├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
-```
+A consulta passou a separar a instrução SQL dos valores fornecidos pelo usuário.
 
----
+![Correção](evidencias/03-codigo-corrigido.png)
 
-## 🤝 Contribua
+### 4. Validação
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+O Hermes confirmou por análise estática a mitigação da injeção na consulta examinada. Não foram realizados testes dinâmicos nem criada uma base de usuários para execução do login. O exemplo não constitui um sistema de autenticação pronto para produção; o armazenamento de senhas exige proteção adicional.
 
----
+![Validação](evidencias/04-validacao.png)
 
-## 💬 Sobre este projeto
+### 5. Especialização
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
+Foi criada a skill `vulnerability-analysis`, acompanhada de conhecimento de segurança e ajustes na persona e no registro de skills.
 
-Bons estudos, e vem com a gente. 🚀
+![Skill](evidencias/05-estrutura-skill.png)
+
+### 6. Perguntas de contexto
+
+Diante de um cenário de servidor Ubuntu, o agente solicitou informações sobre autorização, serviços e versão do sistema antes de sugerir comandos.
+
+![Contexto](evidencias/06-perguntas-contexto.png)
+
+### 7. Melhoria escolhida: análise padronizada
+
+A skill organiza a resposta em contexto, vulnerabilidade, evidências, impacto, probabilidade, severidade, justificativa, recomendações e validação.
+
+No cenário fictício de SSH exposto com autenticação por senha e sem limitação de tentativas, o agente classificou a probabilidade e a severidade como altas e recomendou medidas defensivas. Nenhum comando foi executado nesse cenário.
+
+![Análise de risco](evidencias/07-analise-de-risco.png)
+
+## Uso responsável
+
+O projeto é destinado a estudos e análises defensivas em ambientes próprios ou autorizados. Os resultados devem ser interpretados conforme as evidências e o contexto de cada ambiente.
+
+## Créditos
+
+Projeto derivado do repositório base [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent), desenvolvido no contexto do desafio educacional da DIO.
